@@ -62,16 +62,14 @@ img { display: block; max-width: 100%; }
   font: 700 .82rem/1.15 var(--main); color: var(--rouge); text-align: right; transform: rotate(-4deg);
 }
 
-/* ---------- En-tête : la page de cahier ---------- */
+/* ---------- En-tête : dégradé doux bleu → violet ---------- */
 .cahier {
-  background-color: var(--papier);
+  background-color: #e4e9ff;
   background-image:
-    linear-gradient(to right, transparent calc(var(--m) - 1px), rgba(224,70,75,.55) calc(var(--m) - 1px) calc(var(--m) + 1px), transparent calc(var(--m) + 1px)),
-    repeating-linear-gradient(to bottom, transparent 0 31px, var(--ligne-forte) 31px 32px),
-    repeating-linear-gradient(to bottom, transparent 0 7px, var(--ligne) 7px 8px),
-    repeating-linear-gradient(to right, transparent 0 31px, var(--ligne) 31px 32px);
-  background-position: 0 0, 0 0, 0 0, var(--m) 0;
-  border-bottom: 1px solid var(--ligne-forte);
+    radial-gradient(circle at 88% 18%, rgba(139, 92, 246, .30), transparent 46%),
+    radial-gradient(circle at 8% 92%, rgba(35, 68, 201, .20), transparent 52%),
+    linear-gradient(135deg, #dce6ff 0%, #e7defd 55%, #f4e4fb 100%);
+  border-bottom: 1px solid #d6cdf5;
   padding-top: 18px; padding-bottom: 64px;
 }
 nav.haut { display: flex; justify-content: space-between; align-items: center; gap: 16px; height: 48px; }
