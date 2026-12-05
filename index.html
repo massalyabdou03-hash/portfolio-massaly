@@ -1,1604 +1,433 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Massaly — Développeur web & Créateur visuel basé à Dakar. Plateformes digitales, production audiovisuelle, identités de marque." />
-  <title>Massaly — Développeur & Créateur visuel</title>
-
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=JetBrains+Mono:wght@400;500&family=Cormorant+Garamond:ital,wght@1,300;1,400&display=swap" rel="stylesheet" />
-
-  <style>
-    /* ============================================================
-       RESET & BASE
-    ============================================================ */
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-    :root {
-      --ink:        #12121A;
-      --ink2:       #191922;
-      --ink3:       #232330;
-      --ink4:       #2D2D3C;
-      --amber:      #E8A020;
-      --amber-dim:  #9A6B10;
-      --amber-glow: rgba(232,160,32,0.12);
-      --white:      #F0EDE6;
-      --white-dim:  #DAD7D0;
-      --muted:      #8C8C9C;
-      --muted2:     #B4B4C2;
-      --green:      #3DDC84;
-      --green-bg:   rgba(61,220,132,0.07);
-      --green-bd:   rgba(61,220,132,0.18);
-      --border:     #34344A;
-      --border2:    #2A2A3A;
-
-      --font-sans:  'DM Sans', sans-serif;
-      --font-mono:  'JetBrains Mono', monospace;
-      --font-serif: 'Cormorant Garamond', serif;
-
-      --nav-h: 64px;
-      --section-pad: 7rem 5vw;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--ink);
-      color: var(--white);
-      font-family: var(--font-sans);
-      font-size: 15px;
-      line-height: 1.65;
-      overflow-x: hidden;
-      cursor: none;
-    }
-
-    ::selection { background: var(--amber); color: var(--ink); }
-
-    a { color: inherit; text-decoration: none; }
-
-    img { display: block; max-width: 100%; }
-
-    /* ============================================================
-       CUSTOM CURSOR
-    ============================================================ */
-    #cursor {
-      position: fixed;
-      width: 12px;
-      height: 12px;
-      background: var(--amber);
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 9999;
-      transform: translate(-50%, -50%);
-      transition: transform 0.08s ease, width 0.25s ease, height 0.25s ease, background 0.25s ease;
-      mix-blend-mode: difference;
-    }
-    #cursor-ring {
-      position: fixed;
-      width: 36px;
-      height: 36px;
-      border: 1px solid rgba(232,160,32,0.5);
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 9998;
-      transform: translate(-50%, -50%);
-      transition: transform 0.18s ease, width 0.25s ease, height 0.25s ease, border-color 0.25s ease;
-    }
-    body.cursor-hover #cursor { width: 6px; height: 6px; }
-    body.cursor-hover #cursor-ring { width: 52px; height: 52px; border-color: var(--amber); }
-
-    /* ============================================================
-       NAVIGATION
-    ============================================================ */
-    nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: var(--nav-h);
-      z-index: 200;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 5vw;
-      transition: background 0.4s, border-color 0.4s;
-    }
-    nav.scrolled {
-      background: rgba(18,18,26,0.92);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-logo {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      color: var(--amber);
-      letter-spacing: 0.06em;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .nav-logo span {
-      width: 6px;
-      height: 6px;
-      background: var(--amber);
-      border-radius: 50%;
-      animation: pulse 2s infinite;
-    }
-    @keyframes pulse {
-      0%,100% { opacity:1; transform:scale(1); }
-      50% { opacity:0.4; transform:scale(0.7); }
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 2.5rem;
-      list-style: none;
-    }
-    .nav-links a {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 0.1em;
-      transition: color 0.2s;
-      position: relative;
-    }
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      bottom: -3px;
-      left: 0;
-      width: 0;
-      height: 1px;
-      background: var(--amber);
-      transition: width 0.3s ease;
-    }
-    .nav-links a:hover { color: var(--white); }
-    .nav-links a:hover::after { width: 100%; }
-
-    .nav-cta {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--amber) !important;
-      border: 1px solid var(--amber-dim);
-      padding: 6px 14px;
-      letter-spacing: 0.1em;
-      transition: background 0.2s, color 0.2s !important;
-    }
-    .nav-cta::after { display: none !important; }
-    .nav-cta:hover { background: var(--amber); color: var(--ink) !important; }
-
-    /* Mobile nav toggle */
-    .nav-burger {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      cursor: pointer;
-      padding: 4px;
-    }
-    .nav-burger span {
-      display: block;
-      width: 22px;
-      height: 1px;
-      background: var(--white);
-      transition: all 0.3s;
-    }
-
-    /* ============================================================
-       HERO
-    ============================================================ */
-    #hero {
-      position: relative;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      padding: 0 5vw;
-      overflow: hidden;
-    }
-
-    .hero-bg-grid {
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(var(--border2) 1px, transparent 1px),
-        linear-gradient(90deg, var(--border2) 1px, transparent 1px);
-      background-size: 70px 70px;
-      opacity: 0.5;
-      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
-    }
-
-    .hero-glow {
-      position: absolute;
-      width: 700px;
-      height: 700px;
-      right: -100px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: radial-gradient(circle, rgba(232,160,32,0.08) 0%, transparent 65%);
-      pointer-events: none;
-    }
-
-    .hero-noise {
-      position: absolute;
-      inset: 0;
-      opacity: 0.025;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      background-size: 128px 128px;
-      pointer-events: none;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      max-width: 760px;
-    }
-
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 2rem;
-      opacity: 0;
-      animation: fadeUp 0.8s ease forwards 0.2s;
-    }
-    .hero-eyebrow-line {
-      width: 32px;
-      height: 1px;
-      background: var(--amber);
-    }
-    .hero-eyebrow span {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--amber);
-      letter-spacing: 0.15em;
-    }
-
-    .hero-h1 {
-      font-size: clamp(3rem, 7vw, 5.8rem);
-      font-weight: 300;
-      line-height: 1.04;
-      letter-spacing: -0.035em;
-      margin-bottom: 2rem;
-      opacity: 0;
-      animation: fadeUp 0.9s ease forwards 0.4s;
-    }
-    .hero-h1 em {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-weight: 400;
-      color: var(--amber);
-      font-size: 1.08em;
-    }
-
-    .hero-sub {
-      font-size: 1rem;
-      color: var(--muted2);
-      max-width: 560px;
-      line-height: 1.8;
-      margin-bottom: 3rem;
-      font-weight: 300;
-      opacity: 0;
-      animation: fadeUp 0.9s ease forwards 0.6s;
-    }
-
-    .hero-cta {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      opacity: 0;
-      animation: fadeUp 0.9s ease forwards 0.8s;
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--amber);
-      color: var(--ink);
-      padding: 0.85rem 2rem;
-      font-family: var(--font-sans);
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      border: none;
-      cursor: pointer;
-      transition: background 0.2s, transform 0.15s;
-    }
-    .btn-primary:hover { background: #c8881a; transform: translateY(-1px); }
-    .btn-primary svg { width: 14px; height: 14px; }
-
-    .btn-outline {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: transparent;
-      color: var(--white-dim);
-      padding: 0.85rem 2rem;
-      font-family: var(--font-sans);
-      font-size: 13px;
-      font-weight: 400;
-      letter-spacing: 0.04em;
-      border: 1px solid var(--border);
-      cursor: pointer;
-      transition: border-color 0.2s, color 0.2s, transform 0.15s;
-    }
-    .btn-outline:hover { border-color: var(--muted); color: var(--white); transform: translateY(-1px); }
-
-    .hero-stats {
-      position: absolute;
-      bottom: 3rem;
-      right: 5vw;
-      display: flex;
-      gap: 3rem;
-      opacity: 0;
-      animation: fadeUp 0.9s ease forwards 1s;
-    }
-    .stat-item { text-align: right; }
-    .stat-number {
-      font-family: var(--font-mono);
-      font-size: 1.8rem;
-      font-weight: 500;
-      color: var(--white);
-      line-height: 1;
-    }
-    .stat-label {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 0.1em;
-      margin-top: 4px;
-    }
-
-    .hero-scroll-indicator {
-      position: absolute;
-      bottom: 3rem;
-      left: 5vw;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      opacity: 0;
-      animation: fadeIn 1s ease forwards 1.2s;
-    }
-    .scroll-track {
-      width: 1px;
-      height: 60px;
-      background: var(--border);
-      position: relative;
-      overflow: hidden;
-    }
-    .scroll-track::after {
-      content: '';
-      position: absolute;
-      top: -100%;
-      left: 0;
-      width: 1px;
-      height: 100%;
-      background: var(--amber);
-      animation: scrollDown 2s ease-in-out infinite;
-    }
-    @keyframes scrollDown {
-      0% { top: -100%; }
-      100% { top: 100%; }
-    }
-    .scroll-label {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 0.2em;
-      writing-mode: vertical-rl;
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(24px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    /* ============================================================
-       SECTION COMMONS
-    ============================================================ */
-    section { padding: var(--section-pad); }
-
-    .section-header {
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-      margin-bottom: 4rem;
-    }
-    .section-index {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--amber);
-      letter-spacing: 0.15em;
-      white-space: nowrap;
-    }
-    .section-line {
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
-    .section-title-sm {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 0.1em;
-      white-space: nowrap;
-    }
-
-    /* Reveal animation on scroll */
-    .reveal {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* ============================================================
-       ABOUT
-    ============================================================ */
-    #about { background: var(--ink); }
-
-    .about-layout {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6rem;
-      align-items: start;
-    }
-
-    .about-left h2 {
-      font-size: clamp(2rem, 3.5vw, 2.8rem);
-      font-weight: 300;
-      line-height: 1.2;
-      letter-spacing: -0.025em;
-      margin-bottom: 2rem;
-    }
-    .about-left h2 strong {
-      font-weight: 400;
-      color: var(--amber);
-    }
-
-    .about-body {
-      font-size: 14.5px;
-      color: var(--muted2);
-      line-height: 1.85;
-    }
-    .about-body p + p { margin-top: 1rem; }
-    .about-body em {
-      font-family: var(--font-serif);
-      font-style: italic;
-      color: var(--white-dim);
-      font-size: 1.05em;
-    }
-
-    .about-quote {
-      margin-top: 2.5rem;
-      padding-left: 1.5rem;
-      border-left: 2px solid var(--amber);
-    }
-    .about-quote p {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 1.15rem;
-      color: var(--white-dim);
-      line-height: 1.6;
-    }
-
-    .about-right { padding-top: 0.5rem; }
-
-    .skills-block + .skills-block { margin-top: 2.5rem; }
-
-    .skills-label {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 0.18em;
-      margin-bottom: 0.75rem;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .skills-label::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
-
-    .tags-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
-
-    .tag {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      padding: 4px 12px;
-      border: 1px solid var(--border);
-      color: var(--muted2);
-      transition: border-color 0.2s, color 0.2s;
-    }
-    .tag:hover { border-color: var(--muted); color: var(--white); }
-    .tag.accent {
-      border-color: rgba(232,160,32,0.35);
-      color: var(--amber);
-      background: rgba(232,160,32,0.04);
-    }
-    .tag.green-tag {
-      border-color: var(--green-bd);
-      color: var(--green);
-      background: var(--green-bg);
-    }
-
-    /* ============================================================
-       PROJECTS
-    ============================================================ */
-    #projects { background: var(--ink2); }
-
-    .projects-intro {
-      max-width: 540px;
-      margin-bottom: 4rem;
-      color: var(--muted2);
-      font-size: 14.5px;
-      line-height: 1.8;
-    }
-
-    /* --- Featured project --- */
-    .project-featured {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 0;
-      border: 1px solid var(--border);
-      margin-bottom: 1.5rem;
-      transition: border-color 0.3s;
-    }
-    .project-featured:hover { border-color: var(--amber-dim); }
-
-    .pf-content {
-      padding: 3rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .pf-top {}
-    .project-badge {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.18em;
-      color: var(--amber);
-      margin-bottom: 1.5rem;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .project-badge::before {
-      content: '';
-      width: 20px;
-      height: 1px;
-      background: var(--amber);
-    }
-
-    .project-name {
-      font-size: 2rem;
-      font-weight: 300;
-      letter-spacing: -0.02em;
-      margin-bottom: 1rem;
-      line-height: 1.1;
-    }
-    .project-tagline {
-      font-size: 13.5px;
-      color: var(--muted2);
-      line-height: 1.75;
-      margin-bottom: 2rem;
-    }
-
-    .project-detail-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.25rem;
-      margin-bottom: 2rem;
-    }
-    .detail-item {}
-    .detail-label {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 0.15em;
-      margin-bottom: 4px;
-    }
-    .detail-value {
-      font-size: 13px;
-      color: var(--white-dim);
-      line-height: 1.5;
-    }
-
-    .project-stack-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 2rem; }
-
-    .project-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--amber);
-      letter-spacing: 0.1em;
-      border-bottom: 1px solid var(--amber-dim);
-      padding-bottom: 2px;
-      transition: gap 0.2s;
-      width: fit-content;
-    }
-    .project-link:hover { gap: 14px; }
-
-    .pf-visual {
-      background: var(--ink3);
-      border-left: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 340px;
-      position: relative;
-      overflow: hidden;
-    }
-    .pf-visual-inner {
-      text-align: center;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 0.05em;
-    }
-    .pf-visual-icon {
-      font-size: 3rem;
-      margin-bottom: 1rem;
-      opacity: 0.25;
-    }
-
-    /* Corner decoration */
-    .corner-tl, .corner-br {
-      position: absolute;
-      width: 20px;
-      height: 20px;
-    }
-    .corner-tl {
-      top: 12px; left: 12px;
-      border-top: 1px solid var(--amber-dim);
-      border-left: 1px solid var(--amber-dim);
-    }
-    .corner-br {
-      bottom: 12px; right: 12px;
-      border-bottom: 1px solid var(--amber-dim);
-      border-right: 1px solid var(--amber-dim);
-    }
-
-    /* --- Grid of smaller projects --- */
-    .projects-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-    }
-
-    .projects-grid-apps {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-      margin-bottom: 1.5rem;
-    }
-    .card-link { margin-top: 1.25rem; }
-    .card-note {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 0.12em;
-      margin-top: 1.25rem;
-    }
-
-    .project-card-sm {
-      background: var(--ink);
-      border: 1px solid var(--border);
-      padding: 2.25rem;
-      position: relative;
-      overflow: hidden;
-      transition: border-color 0.3s, transform 0.3s;
-    }
-    .project-card-sm:hover {
-      border-color: var(--amber-dim);
-      transform: translateY(-3px);
-    }
-    .project-card-sm::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--amber), transparent);
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-    .project-card-sm:hover::before { opacity: 1; }
-
-    .card-number {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 0.15em;
-      margin-bottom: 1.25rem;
-    }
-    .card-name {
-      font-size: 1.4rem;
-      font-weight: 300;
-      letter-spacing: -0.015em;
-      margin-bottom: 0.75rem;
-    }
-    .card-desc {
-      font-size: 13px;
-      color: var(--muted2);
-      line-height: 1.7;
-      margin-bottom: 1.75rem;
-    }
-
-    .card-details {
-      border-top: 1px solid var(--border);
-      padding-top: 1.25rem;
-      margin-bottom: 1.25rem;
-    }
-    .cd-row {
-      display: grid;
-      grid-template-columns: 80px 1fr;
-      gap: 0.5rem;
-      margin-bottom: 0.5rem;
-      font-size: 12px;
-    }
-    .cd-key {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 0.12em;
-      align-self: start;
-      padding-top: 2px;
-    }
-    .cd-val { color: var(--white-dim); line-height: 1.5; }
-
-    .card-arrow {
-      position: absolute;
-      bottom: 1.75rem;
-      right: 2rem;
-      font-family: var(--font-mono);
-      font-size: 18px;
-      color: var(--amber);
-      opacity: 0;
-      transition: opacity 0.3s, transform 0.3s;
-    }
-    .project-card-sm:hover .card-arrow { opacity: 1; transform: translate(4px, -4px); }
-
-    /* ============================================================
-       PROCESS
-    ============================================================ */
-    #process { background: var(--ink); }
-
-    .process-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-    }
-    .process-step {
-      background: var(--ink);
-      padding: 2.5rem 2rem;
-      position: relative;
-      transition: background 0.3s;
-    }
-    .process-step:hover { background: var(--ink3); }
-    .ps-num {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--amber);
-      letter-spacing: 0.15em;
-      margin-bottom: 1.5rem;
-    }
-    .ps-icon {
-      font-size: 1.5rem;
-      margin-bottom: 1rem;
-      opacity: 0.6;
-    }
-    .ps-title {
-      font-size: 1rem;
-      font-weight: 500;
-      margin-bottom: 0.75rem;
-      letter-spacing: -0.01em;
-    }
-    .ps-desc {
-      font-size: 12.5px;
-      color: var(--muted2);
-      line-height: 1.7;
-    }
-
-    /* ============================================================
-       CONTACT
-    ============================================================ */
-    #contact {
-      background: var(--ink2);
-      border-top: 1px solid var(--border);
-    }
-
-    .contact-layout {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6rem;
-      align-items: start;
-    }
-
-    .contact-left h2 {
-      font-size: clamp(2.2rem, 4vw, 3.5rem);
-      font-weight: 300;
-      line-height: 1.1;
-      letter-spacing: -0.03em;
-      margin-bottom: 1.5rem;
-    }
-    .contact-left h2 em {
-      font-family: var(--font-serif);
-      font-style: italic;
-      color: var(--amber);
-      font-size: 1.05em;
-    }
-    .contact-left p {
-      font-size: 14.5px;
-      color: var(--muted2);
-      line-height: 1.8;
-      margin-bottom: 2.5rem;
-      max-width: 400px;
-    }
-
-    .contact-availability {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--green);
-      letter-spacing: 0.08em;
-    }
-    .avail-dot {
-      width: 7px;
-      height: 7px;
-      background: var(--green);
-      border-radius: 50%;
-      animation: pulse 2s infinite;
-    }
-
-    .contact-right { padding-top: 0.5rem; }
-
-    .contact-links-list { list-style: none; }
-    .contact-links-list li {
-      border-bottom: 1px solid var(--border);
-    }
-    .contact-links-list a {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 1.25rem 0;
-      color: var(--muted2);
-      font-size: 14px;
-      transition: color 0.2s, padding-left 0.2s;
-    }
-    .contact-links-list a:hover { color: var(--white); padding-left: 8px; }
-    .cl-left { display: flex; align-items: center; gap: 12px; }
-    .cl-icon { font-size: 18px; opacity: 0.5; }
-    .cl-platform {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 0.12em;
-      display: block;
-      margin-bottom: 1px;
-    }
-    .cl-value { font-size: 13.5px; }
-    .cl-arrow { font-size: 16px; opacity: 0.3; transition: opacity 0.2s, transform 0.2s; }
-    .contact-links-list a:hover .cl-arrow { opacity: 1; transform: translate(4px, -4px); }
-
-    /* ============================================================
-       FOOTER
-    ============================================================ */
-    footer {
-      background: var(--ink);
-      border-top: 1px solid var(--border);
-      padding: 2rem 5vw;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-    .footer-left {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 0.06em;
-    }
-    .footer-left strong { color: var(--amber); font-weight: 400; }
-    .footer-right {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 0.08em;
-    }
-
-    /* ============================================================
-       RESPONSIVE
-    ============================================================ */
-    @media (max-width: 900px) {
-      :root { --section-pad: 5rem 6vw; }
-      .nav-links { display: none; }
-      .nav-burger { display: flex; }
-
-      nav.menu-open .nav-links {
-        display: flex;
-        flex-direction: column;
-        position: fixed;
-        top: var(--nav-h);
-        left: 0; right: 0;
-        background: rgba(18,18,26,0.97);
-        backdrop-filter: blur(20px);
-        padding: 2rem 6vw;
-        gap: 1.5rem;
-        border-bottom: 1px solid var(--border);
-      }
-      nav.menu-open .nav-links a { font-size: 13px; }
-
-      .about-layout { grid-template-columns: 1fr; gap: 3rem; }
-      .project-featured { grid-template-columns: 1fr; }
-      .pf-visual { min-height: 200px; border-left: none; border-top: 1px solid var(--border); }
-      .projects-grid-2 { grid-template-columns: 1fr; }
-      .projects-grid-apps { grid-template-columns: 1fr; }
-      .process-grid { grid-template-columns: 1fr 1fr; }
-      .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
-      .hero-stats { display: none; }
-      .project-detail-grid { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 540px) {
-      .hero-h1 { font-size: 2.6rem; }
-      .process-grid { grid-template-columns: 1fr; }
-      footer { flex-direction: column; align-items: flex-start; }
-    }
-
-    /* ============================================================
-       SCROLLBAR
-    ============================================================ */
-    ::-webkit-scrollbar { width: 4px; }
-    ::-webkit-scrollbar-track { background: var(--ink2); }
-    ::-webkit-scrollbar-thumb { background: var(--amber-dim); }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Massaly — Développeur Python & JavaScript, Dakar</title>
+<meta name="description" content="Massaly, étudiant en Licence 2 STIC à Dakar. Je transforme les cahiers des commerçants en applications : Recouvra, Sylla Automobile, Salame Hôtel.">
+<meta property="og:title" content="Massaly — je transforme les cahiers des commerçants en applications">
+<meta property="og:description" content="Développeur Python & JavaScript à Dakar. Recouvra, Sylla Automobile, Salame Hôtel, ZaatTech.">
+<meta property="og:image" content="https://portfolio-massaly.vercel.app/apercu.jpg">
+<meta property="og:url" content="https://portfolio-massaly.vercel.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fbfbf7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --papier: #fbfbf7;
+  --ligne: #dde4f6;
+  --ligne-forte: #b8c6ee;
+  --marge: #e0464b;
+  --encre: #17213a;
+  --gris: #5b6378;
+  --bic: #2344c9;
+  --rouge: #d63a3a;
+  --scotch: rgba(240, 226, 170, .72);
+  --m: 56px;               /* position de la marge rouge */
+  --main: "Kalam", cursive;
+  --sans: "Archivo", system-ui, sans-serif;
+}
+@media (min-width: 760px) { :root { --m: 112px; } }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--papier);
+  color: var(--encre);
+  font: 400 1.05rem/1.65 var(--sans);
+  font-variation-settings: "wdth" 100;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+/* La marge rouge du cahier court sur toute la page */
+body::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: var(--m);
+  border-left: 2px solid var(--marge); opacity: .55; pointer-events: none; z-index: 0;
+}
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--bic); outline-offset: 3px; border-radius: 4px; }
+img { display: block; max-width: 100%; }
+
+.page { position: relative; z-index: 1; padding-left: calc(var(--m) + 22px); padding-right: 22px; }
+@media (min-width: 760px) { .page { padding-right: 56px; } }
+.contenu { max-width: 1040px; }
+
+.main { font-family: var(--main); }
+.bic { color: var(--bic); }
+.rouge { color: var(--rouge); }
+.note-marge {
+  position: absolute; left: 6px; width: calc(var(--m) - 12px);
+  font: 700 .82rem/1.15 var(--main); color: var(--rouge); text-align: right; transform: rotate(-4deg);
+}
+
+/* ---------- En-tête : la page de cahier ---------- */
+.cahier {
+  background-color: var(--papier);
+  background-image:
+    linear-gradient(to right, transparent calc(var(--m) - 1px), rgba(224,70,75,.55) calc(var(--m) - 1px) calc(var(--m) + 1px), transparent calc(var(--m) + 1px)),
+    repeating-linear-gradient(to bottom, transparent 0 31px, var(--ligne-forte) 31px 32px),
+    repeating-linear-gradient(to bottom, transparent 0 7px, var(--ligne) 7px 8px),
+    repeating-linear-gradient(to right, transparent 0 31px, var(--ligne) 31px 32px);
+  background-position: 0 0, 0 0, 0 0, var(--m) 0;
+  border-bottom: 1px solid var(--ligne-forte);
+  padding-top: 18px; padding-bottom: 64px;
+}
+nav.haut { display: flex; justify-content: space-between; align-items: center; gap: 16px; height: 48px; }
+nav.haut .date { font: 400 1.05rem var(--main); color: var(--bic); }
+nav.haut ul { list-style: none; display: none; gap: 22px; font-weight: 600; font-size: .95rem; }
+nav.haut a { text-decoration: none; }
+nav.haut a:hover { text-decoration: underline; text-decoration-color: var(--bic); text-underline-offset: 4px; }
+@media (min-width: 760px) { nav.haut ul { display: flex; } }
+
+.une { display: grid; gap: 40px; margin-top: 40px; align-items: center; }
+@media (min-width: 900px) { .une { grid-template-columns: 1.15fr .85fr; margin-top: 56px; } }
+
+h1 {
+  font-family: var(--sans);
+  font-variation-settings: "wdth" 125;
+  font-weight: 900;
+  font-size: clamp(3.4rem, 15vw, 7rem);
+  line-height: .86;
+  letter-spacing: -.03em;
+}
+.accroche {
+  font-variation-settings: "wdth" 112;
+  font-weight: 700;
+  font-size: clamp(1.35rem, 3.6vw, 2.05rem);
+  line-height: 1.18;
+  margin: 22px 0 18px;
+  max-width: 22ch;
+}
+.presentation { color: var(--gris); max-width: 46ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; margin-top: 28px; }
+.bouton {
+  display: inline-block; padding: 14px 24px; background: var(--encre); color: var(--papier);
+  text-decoration: none; font-weight: 700; border-radius: 6px; box-shadow: 3px 3px 0 var(--bic);
+  transition: transform .15s, box-shadow .15s;
+}
+.bouton:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--bic); }
+.lien-souligne { font-weight: 700; text-decoration: underline; text-decoration-color: var(--bic); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+
+/* Le cahier de dettes rayé, puis le téléphone scotché */
+.scene { position: relative; min-height: 470px; max-width: 400px; justify-self: center; width: 100%; }
+.dettes {
+  position: absolute; left: 0; top: 0; width: min(300px, 82%);
+  background: #fff; padding: 18px 20px 22px; border-radius: 3px;
+  box-shadow: 0 1px 0 var(--ligne-forte), 0 14px 30px rgba(23,33,58,.10);
+  transform: rotate(-3deg);
+  font: 400 1.18rem/2 var(--main); color: var(--bic);
+}
+.dettes h2 { font: 700 1.3rem var(--main); color: var(--encre); margin-bottom: 4px; }
+.dettes ul { list-style: none; }
+.dettes li { position: relative; display: flex; justify-content: space-between; gap: 10px; white-space: nowrap; }
+.dettes li::after {
+  content: ""; position: absolute; left: -4px; right: -4px; top: 52%; height: 2.5px;
+  background: var(--rouge); border-radius: 2px; transform-origin: left; transform: scaleX(0);
+  animation: rayer .45s ease-out forwards; animation-delay: calc(.7s + var(--i) * .35s);
+}
+@keyframes rayer { to { transform: scaleX(1); } }
+.telephone {
+  position: absolute; right: 0; bottom: 0; width: min(180px, 48%);
+  border-radius: 26px; padding: 6px; background: #0d1222;
+  box-shadow: 0 18px 40px rgba(23,33,58,.28);
+  transform: rotate(4deg); opacity: 0;
+  animation: poser .6s cubic-bezier(.2,.9,.3,1.2) 2.3s forwards;
+}
+.telephone img { border-radius: 21px; aspect-ratio: 1/2; object-fit: cover; object-position: top; width: 100%; }
+@keyframes poser { from { opacity: 0; transform: translateY(30px) rotate(10deg); } to { opacity: 1; transform: rotate(4deg); } }
+.scotch { position: absolute; width: 92px; height: 26px; background: var(--scotch); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.telephone .scotch { top: -12px; left: 50%; transform: translateX(-50%) rotate(-6deg); }
+.fleche {
+  position: absolute; left: 4%; bottom: 0; width: 46%;
+  font: 700 1.15rem/1.2 var(--main); color: var(--rouge); opacity: 0;
+  animation: apparaitre .4s ease-out 2.8s forwards;
+}
+.fleche svg { width: 100%; height: auto; margin-top: 4px; }
+@keyframes apparaitre { to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .dettes li::after { animation: none; transform: scaleX(1); }
+  .telephone, .fleche { animation: none; opacity: 1; }
+  html { scroll-behavior: auto; }
+}
+
+/* ---------- Sections ---------- */
+section { padding-top: 88px; position: relative; }
+h2.titre {
+  font-variation-settings: "wdth" 118; font-weight: 800;
+  font-size: clamp(1.9rem, 5.5vw, 3.2rem); line-height: 1; letter-spacing: -.02em; margin-bottom: 14px;
+}
+.intro { color: var(--gris); max-width: 58ch; margin-bottom: 44px; }
+
+/* Projets clients : grandes lignes */
+.projet { display: grid; gap: 22px; padding: 34px 0; border-top: 1px dashed var(--ligne-forte); position: relative; }
+.projet:last-child { border-bottom: 1px dashed var(--ligne-forte); }
+@media (min-width: 760px) { .projet { grid-template-columns: 220px 1fr; gap: 44px; align-items: start; } }
+.capture { position: relative; width: 190px; padding: 5px; background: #0d1222; border-radius: 24px; box-shadow: 0 12px 26px rgba(23,33,58,.2); }
+.capture img { border-radius: 19px; aspect-ratio: 1/2; object-fit: cover; object-position: top; width: 100%; }
+.capture .scotch { top: -11px; left: 50%; transform: translateX(-50%) rotate(4deg); width: 80px; }
+.projet:nth-child(even) .capture { transform: rotate(2deg); }
+.projet:nth-child(odd) .capture { transform: rotate(-2deg); }
+.projet h3 { font-variation-settings: "wdth" 115; font-weight: 800; font-size: 1.7rem; line-height: 1.1; }
+.pour { font: 400 1.15rem var(--main); color: var(--bic); margin: 4px 0 10px; }
+.projet p.desc { max-width: 56ch; }
+.fait-avec { margin-top: 12px; color: var(--gris); font-size: .93rem; }
+.fait-avec strong { color: var(--encre); font-weight: 600; }
+.projet .lien-souligne { display: inline-block; margin-top: 14px; }
+.projet .note-marge { top: 40px; }
+.prive { display: inline-block; margin-top: 14px; color: var(--gris); font-size: .93rem; font-style: italic; }
+
+/* Projets perso : photos scotchées */
+.collage { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 34px 24px; margin-top: 10px; }
+.polaroid { text-decoration: none; display: block; }
+.polaroid .capture { width: 100%; max-width: 170px; }
+.polaroid:nth-child(3n+1) .capture { transform: rotate(-3deg); }
+.polaroid:nth-child(3n+2) .capture { transform: rotate(2deg); }
+.polaroid:nth-child(3n) .capture { transform: rotate(-1deg); }
+.polaroid strong { display: block; margin-top: 16px; font-variation-settings: "wdth" 112; font-weight: 800; font-size: 1.15rem; }
+.polaroid span { display: block; color: var(--gris); font-size: .92rem; line-height: 1.45; }
+.polaroid:hover strong { text-decoration: underline; text-decoration-color: var(--bic); text-underline-offset: 4px; }
+
+/* Trousse et parcours */
+.deux { display: grid; gap: 48px; }
+@media (min-width: 860px) { .deux { grid-template-columns: 1fr 1fr; } }
+.trousse h3, .parcours h3 { font: 700 1.35rem var(--main); color: var(--bic); margin-bottom: 10px; }
+.trousse ul { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+.trousse li { padding: 6px 14px; border: 1.5px solid var(--encre); border-radius: 999px; font-weight: 600; font-size: .95rem; background: #fff; }
+.trousse li.fort { background: var(--encre); color: var(--papier); }
+.parcours ol { list-style: none; border-left: 2px solid var(--ligne-forte); padding-left: 22px; }
+.parcours li { position: relative; padding-bottom: 22px; }
+.parcours li::before { content: ""; position: absolute; left: -29px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: var(--papier); border: 2px solid var(--bic); }
+.parcours li.encours::before { background: var(--bic); }
+.parcours b { display: block; font-weight: 700; }
+.parcours span { color: var(--gris); font-size: .95rem; }
+
+/* ZaatTech */
+.zaattech { display: grid; gap: 28px; align-items: center; }
+@media (min-width: 860px) { .zaattech { grid-template-columns: 1.2fr .8fr; } }
+.chiffre-main { font: 700 1.2rem/1.5 var(--main); color: var(--rouge); }
+
+/* Contact */
+.contact { padding-bottom: 80px; }
+.contact h2 { font-variation-settings: "wdth" 125; font-weight: 900; font-size: clamp(2.4rem, 9vw, 5.6rem); line-height: .92; letter-spacing: -.03em; max-width: 14ch; }
+.contact .actions { margin-top: 32px; }
+.reseaux { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 30px; }
+footer { padding: 26px 0 calc(30px + env(safe-area-inset-bottom)); border-top: 1px dashed var(--ligne-forte); color: var(--gris); font-size: .9rem; }
+</style>
 </head>
 <body>
 
-  <!-- CURSOR -->
-  <div id="cursor"></div>
-  <div id="cursor-ring"></div>
+<header class="cahier page">
+  <div class="contenu">
+    <nav class="haut" aria-label="Navigation principale">
+      <span class="date" id="date">Dakar, décembre 2026</span>
+      <ul>
+        <li><a href="#projets">Projets</a></li>
+        <li><a href="#parcours">Parcours</a></li>
+        <li><a href="#zaattech">ZaatTech</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
 
-  <!-- ============================================================
-       NAV
-  ============================================================ -->
-  <nav id="main-nav">
-    <div class="nav-logo">
-      <span></span>
-      portfolio-massaly.vercel.app
-    </div>
-    <ul class="nav-links">
-      <li><a href="#about">À propos</a></li>
-      <li><a href="#projects">Projets</a></li>
-      <li><a href="#process">Méthode</a></li>
-      <li><a href="#contact" class="nav-cta">Me contacter</a></li>
-    </ul>
-    <div class="nav-burger" id="burger" aria-label="Menu">
-      <span></span>
-      <span></span>
-      <span></span>
-    </div>
-  </nav>
-
-  <!-- ============================================================
-       HERO
-  ============================================================ -->
-  <section id="hero">
-    <div class="hero-bg-grid"></div>
-    <div class="hero-glow"></div>
-    <div class="hero-noise"></div>
-
-    <div class="hero-content">
-      <div class="hero-eyebrow">
-        <div class="hero-eyebrow-line"></div>
-        <span>Développeur &amp; Créateur visuel — Dakar, Sénégal</span>
-      </div>
-
-      <h1 class="hero-h1">
-        Je construis<br>
-        ce que <em>j'imagine.</em>
-      </h1>
-
-      <p class="hero-sub">
-        Développeur web et créateur visuel, je conçois des solutions digitales où
-        la rigueur du code rencontre la puissance de l'image — des plateformes
-        e-commerce aux identités de marque.
-      </p>
-
-      <div class="hero-cta">
-        <button class="btn-primary" onclick="smoothScrollTo('#projects')">
-          Voir mes projets
-          <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M1 7h12M8 2l5 5-5 5"/>
-          </svg>
-        </button>
-        <button class="btn-outline" onclick="smoothScrollTo('#contact')">
-          Me contacter
-        </button>
-      </div>
-    </div>
-
-    <div class="hero-stats">
-      <div class="stat-item">
-        <div class="stat-number">5</div>
-        <div class="stat-label">PROJETS EN LIGNE</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-number">2</div>
-        <div class="stat-label">DISCIPLINES</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-number">3</div>
-        <div class="stat-label">LANGUES</div>
-      </div>
-    </div>
-
-    <div class="hero-scroll-indicator">
-      <div class="scroll-track"></div>
-      <div class="scroll-label">DÉFILER</div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       ABOUT
-  ============================================================ -->
-  <section id="about">
-    <div class="section-header reveal">
-      <span class="section-index">01 — À PROPOS</span>
-      <div class="section-line"></div>
-      <span class="section-title-sm">QUI JE SUIS</span>
-    </div>
-
-    <div class="about-layout">
-      <div class="about-left reveal">
-        <h2>Deux disciplines.<br><strong>Une seule vision.</strong></h2>
-        <div class="about-body">
-          <p>Je m'appelle Massaly. Étudiant en informatique à Dakar et entrepreneur du digital, je navigue entre deux univers que la plupart considèrent opposés : la <em>rigueur du développement web</em> et l'<em>expressivité de la création visuelle</em>.</p>
-          <p>Quand je code une interface, je pense à l'utilisateur. Quand je cadre une image, je pense au message. Cette double lecture me permet de construire des produits digitaux cohérents de bout en bout — de l'architecture technique à l'identité visuelle.</p>
-          <p>Passionné de tech-entrepreneuriat et d'intelligence artificielle, je m'intéresse particulièrement aux opportunités que le digital peut créer dans le contexte africain et dakarois. Mon objectif est simple : que chaque projet livré soit à la fois fonctionnel, beau, et stratégiquement pensé.</p>
-        </div>
-        <div class="about-quote">
-          <p>"La technique sans l'esthétique est incomplète. L'art sans la structure est éphémère."</p>
+    <div class="une">
+      <div>
+        <h1>Massaly</h1>
+        <p class="accroche">Je transforme les cahiers des commerçants en applications.</p>
+        <p class="presentation">Développeur Python et JavaScript, étudiant en Licence 2 STIC à l'UAHB de Dakar et originaire de Ziguinchor. Je crée des outils de stock, de factures et de suivi des dettes pour de vrais commerces, et je raconte tout sur ma chaîne ZaatTech.</p>
+        <div class="actions">
+          <a class="bouton" href="#projets">Voir mes projets</a>
+          <a class="lien-souligne" href="#contact">Me contacter</a>
         </div>
       </div>
 
-      <div class="about-right reveal" style="transition-delay:0.15s">
-        <div class="skills-block">
-          <div class="skills-label">DÉVELOPPEMENT</div>
-          <div class="tags-wrap">
-            <span class="tag accent">HTML / CSS</span>
-            <span class="tag accent">C</span>
-            <span class="tag">Git</span>
-            <span class="tag">GitHub</span>
-            <span class="tag">Supabase</span>
-            <span class="tag">Netlify</span>
-            <span class="tag">Vercel</span>
-          </div>
+      <div class="scene" aria-label="Un cahier de dettes rayé, remplacé par l'application Recouvra">
+        <div class="dettes" aria-hidden="true">
+          <h2>Cahier de dettes</h2>
+          <ul>
+            <li style="--i:0"><span>Moussa</span><span>15 000 F</span></li>
+            <li style="--i:1"><span>Boutique Awa</span><span>8 500 F</span></li>
+            <li style="--i:2"><span>Ibou, garage</span><span>42 000 F</span></li>
+            <li style="--i:3"><span>Tante Ndèye</span><span>3 000 F</span></li>
+          </ul>
         </div>
-
-        <div class="skills-block">
-          <div class="skills-label">CRÉATION VISUELLE</div>
-          <div class="tags-wrap">
-            <span class="tag">Adobe Premiere</span>
-            <span class="tag">Photoshop</span>
-            <span class="tag">Illustrator</span>
-            <span class="tag">Lightroom</span>
-            <span class="tag">DaVinci Resolve</span>
-            <span class="tag">Photographie Pro</span>
-            <span class="tag">Motion Design</span>
-          </div>
+        <div class="fleche" aria-hidden="true">
+          maintenant c'est dans l'app
+          <svg viewBox="0 0 160 60" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 10 C 50 60, 100 55, 150 30"/><path d="M136 22 L151 30 L138 41"/></svg>
         </div>
-
-        <div class="skills-block">
-          <div class="skills-label">EN APPRENTISSAGE</div>
-          <div class="tags-wrap">
-            <span class="tag green-tag">JavaScript</span>
-            <span class="tag green-tag">React</span>
-            <span class="tag green-tag">Node.js</span>
-            <span class="tag green-tag">Intelligence Artificielle</span>
-          </div>
-        </div>
-
-        <div class="skills-block" style="margin-top:2.5rem">
-          <div class="skills-label">LANGUES</div>
-          <div class="tags-wrap">
-            <span class="tag">Français — natif</span>
-            <span class="tag">Anglais — professionnel</span>
-            <span class="tag">Wolof — natif</span>
-          </div>
+        <div class="telephone">
+          <span class="scotch" aria-hidden="true"></span>
+          <img src="recouvra.jpg" alt="L'application Recouvra sur téléphone : « Sachez exactement qui vous doit quoi »">
         </div>
       </div>
     </div>
-  </section>
+  </div>
+</header>
 
-  <!-- ============================================================
-       PROJECTS
-  ============================================================ -->
-  <section id="projects">
-    <div class="section-header reveal">
-      <span class="section-index">02 — PROJETS</span>
-      <div class="section-line"></div>
-      <span class="section-title-sm">RÉALISATIONS</span>
-    </div>
+<main class="page">
+  <div class="contenu">
 
-    <p class="projects-intro reveal">
-      Chaque projet est construit sur la même logique : comprendre un problème réel,
-      concevoir une solution pertinente, et l'exécuter avec soin — du code à la communication visuelle.
-    </p>
+    <section id="projets">
+      <h2 class="titre">Ce qui tourne chez mes clients</h2>
+      <p class="intro">Des applications utilisées tous les jours par des commerces au Sénégal. Je pars toujours de la façon dont ils travaillent déjà, souvent un cahier ou un agenda papier, puis je construis l'outil qui le remplace.</p>
 
-    <!-- Featured Project -->
-    <div class="project-featured reveal">
-      <div class="pf-content">
-        <div class="pf-top">
-          <div class="project-badge">001 — E-COMMERCE &amp; DÉVELOPPEMENT WEB</div>
-          <h3 class="project-name">Kaay-Diunde</h3>
-          <p class="project-tagline">
-            Plateforme e-commerce fonctionnelle développée de A à Z — du design à la
-            mise en production. Conçue pour digitaliser le commerce local à Dakar avec
-            une expérience fluide et accessible.
-          </p>
-
-          <div class="project-detail-grid">
-            <div class="detail-item">
-              <div class="detail-label">PROBLÈME</div>
-              <div class="detail-value">Absence d'infrastructure e-commerce accessible pour les commerçants locaux</div>
-            </div>
-            <div class="detail-item">
-              <div class="detail-label">SOLUTION</div>
-              <div class="detail-value">Développement complet d'une plateforme avec gestion produits, panier et contact WhatsApp intégré</div>
-            </div>
-            <div class="detail-item">
-              <div class="detail-label">RÉSULTAT</div>
-              <div class="detail-value">Plateforme live sur kaay-diunde.site — déployée et maintenue en production</div>
-            </div>
-            <div class="detail-item">
-              <div class="detail-label">RÔLE</div>
-              <div class="detail-value">Développeur full-stack & designer — projet solo de bout en bout</div>
-            </div>
-          </div>
-
-          <div class="project-stack-wrap">
-            <span class="tag green-tag">HTML</span>
-            <span class="tag green-tag">CSS</span>
-            <span class="tag green-tag">JavaScript</span>
-            <span class="tag green-tag">Netlify</span>
-            <span class="tag green-tag">GitHub</span>
-          </div>
+      <article class="projet">
+        <span class="note-marge">payé chaque mois</span>
+        <div class="capture"><span class="scotch" aria-hidden="true"></span><img src="recouvra.jpg" alt="Capture de Recouvra" loading="lazy"></div>
+        <div>
+          <h3>Recouvra</h3>
+          <p class="pour">pour les boutiques, quincailleries, pharmacies et vendeurs de pièces auto</p>
+          <p class="desc">Mon logiciel en ligne : stock, factures, devis et suivi des clients qui doivent de l'argent, avec des relances WhatsApp rédigées par un assistant IA. Les commerçants s'abonnent chaque mois, avec 14 jours d'essai gratuit.</p>
+          <p class="fait-avec"><strong>Fait avec</strong> JavaScript, Supabase (PostgreSQL), Vercel et une IA pour les relances</p>
+          <a class="lien-souligne" href="https://www.samarecouvra.com" target="_blank" rel="noopener">Ouvrir samarecouvra.com</a>
         </div>
+      </article>
 
-        <a class="project-link" href="https://kaay-diunde.site" target="_blank" rel="noopener">
-          Voir le site en ligne →
+      <article class="projet">
+        <span class="note-marge">client réel</span>
+        <div class="capture"><span class="scotch" aria-hidden="true"></span><img src="sylla.jpg" alt="Écran de connexion de l'application Sylla Automobile" loading="lazy"></div>
+        <div>
+          <h3>Sylla Automobile</h3>
+          <p class="pour">pour un vendeur de pièces détachées à Ziguinchor</p>
+          <p class="desc">Une application sur mesure pour gérer des milliers de pièces en stock, faire les factures et suivre les dettes clients. Elle remplace les notes papier et sert au quotidien en boutique.</p>
+          <p class="fait-avec"><strong>Fait avec</strong> JavaScript, Supabase, import et export Excel</p>
+          <span class="prive">Application privée du client, accès par code</span>
+        </div>
+      </article>
+
+      <article class="projet">
+        <span class="note-marge">client réel</span>
+        <div class="capture"><span class="scotch" aria-hidden="true"></span><img src="salame.jpg" alt="Capture du site de Salame Hôtel" loading="lazy"></div>
+        <div>
+          <h3>Salame Hôtel</h3>
+          <p class="pour">pour un établissement de chambres meublées à Ziguinchor</p>
+          <p class="desc">Un site vitrine pour trouver des clients, et une application de gestion pour la gérante : planning des logements jour par jour (copié de son agenda papier), réservations, courtiers, factures et contrats imprimables.</p>
+          <p class="fait-avec"><strong>Fait avec</strong> React, Tailwind CSS, Supabase, Cloudflare</p>
+          <a class="lien-souligne" href="https://massalyabdou03-hash.github.io/Salame-hotel-site/" target="_blank" rel="noopener">Voir le site de l'hôtel</a>
+        </div>
+      </article>
+
+      <article class="projet">
+        <span class="note-marge">nouveau</span>
+        <div class="capture"><span class="scotch" aria-hidden="true"></span><img src="formation.jpg" alt="Capture de la formation ZaatTech" loading="lazy"></div>
+        <div>
+          <h3>Formation ZaatTech</h3>
+          <p class="pour">pour les étudiants qui veulent leurs premiers clients</p>
+          <p class="desc">Ma méthode en 20 leçons : construire des apps avec l'IA, les mettre en ligne, trouver des clients et se faire payer chaque mois. Paiement Wave, validation des achats et espace élève que j'ai codés de A à Z.</p>
+          <p class="fait-avec"><strong>Fait avec</strong> JavaScript, PostgreSQL (fonctions sécurisées), Vercel</p>
+          <a class="lien-souligne" href="https://formation-zaattech.vercel.app" target="_blank" rel="noopener">Voir la formation</a>
+        </div>
+      </article>
+    </section>
+
+    <section>
+      <h2 class="titre">Ce que je construis pour apprendre</h2>
+      <p class="intro">Mes projets personnels, publiés sur GitHub. C'est là que je teste de nouvelles idées avant de les proposer à des clients.</p>
+      <div class="collage">
+        <a class="polaroid" href="https://kaay-diunde.site" target="_blank" rel="noopener">
+          <div class="capture"><span class="scotch" aria-hidden="true"></span><img src="kaay.jpg" alt="" loading="lazy"></div>
+          <strong>Kaay-Diunde</strong><span>Boutique en ligne avec paiement Wave et Orange Money.</span>
+        </a>
+        <a class="polaroid" href="https://massalyabdou03-hash.github.io/lumen-lexique-scientifique/" target="_blank" rel="noopener">
+          <div class="capture"><span class="scotch" aria-hidden="true"></span><img src="lumen.jpg" alt="" loading="lazy"></div>
+          <strong>Lumen</strong><span>378 termes scientifiques, de Newton à aujourd'hui, même hors ligne.</span>
+        </a>
+        <a class="polaroid" href="https://massalyabdou03-hash.github.io/Alkebulan/" target="_blank" rel="noopener">
+          <div class="capture"><span class="scotch" aria-hidden="true"></span><img src="alkebulan.jpg" alt="" loading="lazy"></div>
+          <strong>Alkebulan</strong><span>La culture générale africaine : 258 fiches, 54 pays et des quiz.</span>
+        </a>
+        <a class="polaroid" href="https://massalyabdou03-hash.github.io/forge/" target="_blank" rel="noopener">
+          <div class="capture"><span class="scotch" aria-hidden="true"></span><img src="forge.jpg" alt="" loading="lazy"></div>
+          <strong>Forge</strong><span>Mon coach pour progresser en programmation : diagnostic, parcours et révisions.</span>
         </a>
       </div>
+    </section>
 
-      <div class="pf-visual">
-        <div class="corner-tl"></div>
-        <div class="corner-br"></div>
-        <div class="pf-visual-inner">
-          <div class="pf-visual-icon">🛒</div>
-          <div>kaay-diunde.site</div>
-          <div style="margin-top:6px;color:var(--amber);font-size: 11px;letter-spacing:0.15em">LIVE EN PRODUCTION</div>
+    <section id="parcours">
+      <h2 class="titre">Parcours et outils</h2>
+      <p class="intro">J'ai commencé par l'image et la vidéo, puis le code a pris le dessus. Aujourd'hui j'utilise les deux : je construis l'application, puis je la montre en vidéo.</p>
+      <div class="deux">
+        <div class="trousse">
+          <h3>Pour coder</h3>
+          <ul>
+            <li class="fort">Python</li>
+            <li class="fort">JavaScript</li>
+            <li>HTML et CSS</li>
+            <li>SQL et PostgreSQL</li>
+            <li>Supabase</li>
+            <li>React</li>
+            <li>C</li>
+            <li>Git et GitHub</li>
+            <li>Vercel</li>
+          </ul>
+          <h3>Pour l'image</h3>
+          <ul>
+            <li>DaVinci Resolve</li>
+            <li>Premiere Pro</li>
+            <li>Photoshop</li>
+            <li>Illustrator</li>
+            <li>Lightroom</li>
+            <li>Photographie</li>
+          </ul>
+          <h3>Langues</h3>
+          <ul>
+            <li>Français</li>
+            <li>Wolof</li>
+            <li>Anglais</li>
+          </ul>
+        </div>
+        <div class="parcours">
+          <h3>Mes études</h3>
+          <ol>
+            <li><b>Baccalauréat S2</b><span>Lycée d'Adéane, Ziguinchor, 2022</span></li>
+            <li><b>DUT 1 en informatique décisionnelle</b><span>Première année d'études en informatique</span></li>
+            <li><b>Attestation en audiovisuel</b><span>Tournage, montage et image</span></li>
+            <li class="encours"><b>Licence 2 STIC, informatique générale</b><span>Université Amadou Hampâté Bâ (UAHB), Dakar, 2025-2026, en cours</span></li>
+          </ol>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Grille des applications métier -->
-    <div class="projects-grid-apps">
-
-      <!-- Recouvra -->
-      <div class="project-card-sm reveal">
-        <div class="card-number">002 — LOGICIEL SAAS &amp; GESTION</div>
-        <h3 class="card-name">Recouvra</h3>
-        <p class="card-desc">
-          Application web pensée pour le mobile : gestion de stock, factures PDF et suivi
-          des crédits clients, avec relances envoyées par WhatsApp.
-        </p>
-        <div class="card-details">
-          <div class="cd-row">
-            <span class="cd-key">PROBLÈME</span>
-            <span class="cd-val">Stock, factures et dettes clients suivis sur papier ou Excel, sans rappel des impayés</span>
-          </div>
-          <div class="cd-row">
-            <span class="cd-key">SOLUTION</span>
-            <span class="cd-val">Un seul outil : stock, facturation, paiements partiels, promesses de paiement et relances WhatsApp</span>
-          </div>
-          <div class="cd-row">
-            <span class="cd-key">RÉSULTAT</span>
-            <span class="cd-val">Produit en ligne, proposé par abonnement en FCFA avec 14 jours d'essai gratuit</span>
+    <section id="zaattech">
+      <div class="zaattech">
+        <div>
+          <h2 class="titre">ZaatTech, la chaîne</h2>
+          <p class="intro" style="margin-bottom:22px">Sur YouTube, TikTok et Instagram, je montre la tech et l'IA de façon simple pour l'Afrique francophone. Je raconte mes vrais projets : comment j'ai livré une app à 150 000 F, comment je trouve mes clients, ce qui a raté.</p>
+          <div class="actions" style="margin-top:0">
+            <a class="bouton" href="https://www.youtube.com/@zaattech" target="_blank" rel="noopener">Regarder sur YouTube</a>
+            <a class="lien-souligne" href="https://youtu.be/W4E8g5VBptM" target="_blank" rel="noopener">La vidéo des 150 000 F</a>
           </div>
         </div>
-        <div class="tags-wrap">
-          <span class="tag green-tag">JavaScript</span>
-          <span class="tag green-tag">Supabase</span>
-          <span class="tag green-tag">Vercel</span>
-          <span class="tag green-tag">WhatsApp</span>
-        </div>
-        <a class="project-link card-link" href="https://recouvra.vercel.app" target="_blank" rel="noopener">Voir le site →</a>
+        <p class="chiffre-main">« J'ai gagné 150 000 F avec l'IA sans tout coder moi-même » : ma vidéo la plus vue, et le début d'une série.</p>
       </div>
+    </section>
 
-      <!-- Sylla Automobile -->
-      <div class="project-card-sm reveal" style="transition-delay:0.1s">
-        <div class="card-number">003 — APPLICATION SUR MESURE</div>
-        <h3 class="card-name">Sylla Automobile</h3>
-        <p class="card-desc">
-          Outil de gestion de stock et de facturation développé pour un commerce de pièces
-          détachées automobiles à Ziguinchor.
-        </p>
-        <div class="card-details">
-          <div class="cd-row">
-            <span class="cd-key">PROBLÈME</span>
-            <span class="cd-val">Un catalogue de plus de 2 000 pièces à gérer sans outil adapté</span>
-          </div>
-          <div class="cd-row">
-            <span class="cd-key">SOLUTION</span>
-            <span class="cd-val">Catalogue avec références OEM, alertes de réapprovisionnement, factures PDF avec déstockage automatique, suivi des créances</span>
-          </div>
-          <div class="cd-row">
-            <span class="cd-key">RÉSULTAT</span>
-            <span class="cd-val">Livrée au client et utilisée en production au quotidien</span>
-          </div>
-        </div>
-        <div class="tags-wrap">
-          <span class="tag green-tag">JavaScript</span>
-          <span class="tag green-tag">Supabase</span>
-          <span class="tag green-tag">Netlify</span>
-          <span class="tag green-tag">GitHub</span>
-        </div>
-        <div class="card-note">APPLICATION PRIVÉE DU CLIENT — ACCÈS SUR IDENTIFIANTS</div>
+    <section id="contact" class="contact">
+      <h2>Vous avez un cahier à transformer ?</h2>
+      <p class="intro" style="margin-top:20px">Commerce, hôtel, école ou projet perso : écrivez-moi, je vous réponds rapidement et on regarde ensemble ce qu'une application peut vous simplifier.</p>
+      <div class="actions">
+        <a class="bouton" href="https://wa.me/221762548030?text=Bonjour%20Massaly%2C%20j%27ai%20vu%20ton%20portfolio." target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+        <a class="lien-souligne" href="mailto:massalyabdou03@gmail.com">massalyabdou03@gmail.com</a>
       </div>
+      <ul class="reseaux">
+        <li><a class="lien-souligne" href="https://github.com/massalyabdou03-hash" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a class="lien-souligne" href="https://www.youtube.com/@zaattech" target="_blank" rel="noopener">YouTube</a></li>
+        <li><a class="lien-souligne" href="https://www.tiktok.com/@zaattech" target="_blank" rel="noopener">TikTok</a></li>
+        <li><a class="lien-souligne" href="https://formation-zaattech.vercel.app" target="_blank" rel="noopener">Ma formation</a></li>
+      </ul>
+    </section>
 
-      <!-- Salame Hôtel -->
-      <div class="project-card-sm reveal" style="transition-delay:0.1s">
-        <div class="card-number">004 — GESTION HÔTELIÈRE</div>
-        <h3 class="card-name">Salame Hôtel</h3>
-        <p class="card-desc">
-          Application de gestion pour un établissement de 14 logements meublés à Ziguinchor :
-          réservations, clients, factures et suivi des recettes.
-        </p>
-        <div class="card-details">
-          <div class="cd-row">
-            <span class="cd-key">PROBLÈME</span>
-            <span class="cd-val">Réservations suivies sur un agenda papier, sans vue d'ensemble des recettes, des dépenses et de l'occupation</span>
-          </div>
-          <div class="cd-row">
-            <span class="cd-key">SOLUTION</span>
-            <span class="cd-val">Tableau de bord, réservations et fiches clients, factures et contrats en PDF, suivi des dépenses</span>
-          </div>
-          <div class="cd-row">
-            <span class="cd-key">RÉSULTAT</span>
-            <span class="cd-val">En ligne et utilisée par la gérante, améliorée au fil de ses retours</span>
-          </div>
-        </div>
-        <div class="tags-wrap">
-          <span class="tag green-tag">React</span>
-          <span class="tag green-tag">Tailwind CSS</span>
-          <span class="tag green-tag">Supabase</span>
-          <span class="tag green-tag">Netlify</span>
-        </div>
-        <div class="card-note">APPLICATION PRIVÉE DU CLIENT — ACCÈS SUR IDENTIFIANTS</div>
-      </div>
+    <footer>Écrit et codé à Dakar par Massaly.</footer>
+  </div>
+</main>
 
-      <!-- Scientia Egregia -->
-      <div class="project-card-sm reveal" style="transition-delay:0.2s">
-        <div class="card-number">005 — PLATEFORME ÉDUCATIVE</div>
-        <h3 class="card-name">Scientia Egregia</h3>
-        <p class="card-desc">
-          Plateforme web avec des espaces distincts pour les élèves, les parents et
-          l'administration.
-        </p>
-        <div class="card-details">
-          <div class="cd-row">
-            <span class="cd-key">RÔLE</span>
-            <span class="cd-val">Conception, développement, base de données et déploiement — projet solo</span>
-          </div>
-          <div class="cd-row">
-            <span class="cd-key">STATUT</span>
-            <span class="cd-val">Déployée en ligne, en cours d'amélioration</span>
-          </div>
-        </div>
-        <div class="tags-wrap">
-          <span class="tag green-tag">Supabase</span>
-          <span class="tag green-tag">Vercel</span>
-          <span class="tag green-tag">GitHub</span>
-        </div>
-        <a class="project-link card-link" href="https://scientia-egregia.vercel.app" target="_blank" rel="noopener">Voir le site →</a>
-      </div>
-
-    </div>
-
-    <!-- Grid of 2 : création visuelle & contenu -->
-    <div class="projects-grid-2">
-
-      <!-- ZaatTech -->
-      <div class="project-card-sm reveal">
-        <div class="card-number">006 — CONTENU &amp; MÉDIA TECH</div>
-        <h3 class="card-name">ZaatTech</h3>
-        <p class="card-desc">
-          Chaîne YouTube francophone dédiée à la tech et à l'intelligence artificielle.
-          Du contenu éducatif produit et réalisé de manière professionnelle — tournage,
-          montage, motion graphics.
-        </p>
-        <div class="card-details">
-          <div class="cd-row">
-            <span class="cd-key">PROBLÈME</span>
-            <span class="cd-val">Manque de contenu tech francophone de qualité en Afrique</span>
-          </div>
-          <div class="cd-row">
-            <span class="cd-key">SOLUTION</span>
-            <span class="cd-val">Production vidéo complète alliant expertise et accessibilité</span>
-          </div>
-          <div class="cd-row">
-            <span class="cd-key">RÉSULTAT</span>
-            <span class="cd-val">Audience en croissance, positionnement de marque personnelle établi</span>
-          </div>
-        </div>
-        <div class="tags-wrap">
-          <span class="tag green-tag">DaVinci Resolve</span>
-          <span class="tag green-tag">Adobe Premiere</span>
-          <span class="tag green-tag">Caméra Pro</span>
-          <span class="tag green-tag">Motion Design</span>
-        </div>
-        <a class="project-link card-link" href="https://youtube.com/@ZaatTech" target="_blank" rel="noopener">Voir la chaîne →</a>
-      </div>
-
-      <!-- Production Visuelle -->
-      <div class="project-card-sm reveal" style="transition-delay:0.1s">
-        <div class="card-number">007 — IDENTITÉ VISUELLE &amp; PHOTO</div>
-        <h3 class="card-name">Production Visuelle</h3>
-        <p class="card-desc">
-          Identités de marque complètes, shootings photo professionnels et productions
-          vidéo pour clients locaux. Dont l'identité complète de la marque <em style="font-family:var(--font-serif);font-style:italic">Capillaire</em>.
-        </p>
-        <div class="card-details">
-          <div class="cd-row">
-            <span class="cd-key">PROBLÈME</span>
-            <span class="cd-val">Petites marques locales sans accès à une direction artistique pro</span>
-          </div>
-          <div class="cd-row">
-            <span class="cd-key">SOLUTION</span>
-            <span class="cd-val">Offre intégrée logo + charte + photo + vidéo à valeur juste</span>
-          </div>
-          <div class="cd-row">
-            <span class="cd-key">RÉSULTAT</span>
-            <span class="cd-val">Identités livrées et utilisées en production, clients satisfaits</span>
-          </div>
-        </div>
-        <div class="tags-wrap">
-          <span class="tag green-tag">Illustrator</span>
-          <span class="tag green-tag">Photoshop</span>
-          <span class="tag green-tag">Lightroom</span>
-          <span class="tag green-tag">Photographie</span>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ============================================================
-       PROCESS
-  ============================================================ -->
-  <section id="process">
-    <div class="section-header reveal">
-      <span class="section-index">03 — MA MÉTHODE</span>
-      <div class="section-line"></div>
-      <span class="section-title-sm">MA FAÇON DE TRAVAILLER</span>
-    </div>
-
-    <div class="process-grid reveal">
-      <div class="process-step">
-        <div class="ps-num">01</div>
-        <div class="ps-icon">🔍</div>
-        <div class="ps-title">Comprendre</div>
-        <p class="ps-desc">Avant de coder ou de cadrer, je creuse le problème réel. Quel est l'objectif ? Pour qui ? Dans quel contexte ?</p>
-      </div>
-      <div class="process-step">
-        <div class="ps-num">02</div>
-        <div class="ps-icon">✏️</div>
-        <div class="ps-title">Concevoir</div>
-        <p class="ps-desc">Architecture de l'information, wireframes, direction artistique — tout est pensé avant d'être exécuté.</p>
-      </div>
-      <div class="process-step">
-        <div class="ps-num">03</div>
-        <div class="ps-icon">⚡</div>
-        <div class="ps-title">Construire</div>
-        <p class="ps-desc">Développement propre, itératif et testé. Ou production visuelle rigoureuse. Les deux avec la même exigence.</p>
-      </div>
-      <div class="process-step">
-        <div class="ps-num">04</div>
-        <div class="ps-icon">🚀</div>
-        <div class="ps-title">Livrer</div>
-        <p class="ps-desc">Déploiement, remise des fichiers sources, documentation. Un projet livré est un projet utilisable immédiatement.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       CONTACT
-  ============================================================ -->
-  <section id="contact">
-    <div class="section-header reveal">
-      <span class="section-index">04 — CONTACT</span>
-      <div class="section-line"></div>
-      <span class="section-title-sm">ME CONTACTER</span>
-    </div>
-
-    <div class="contact-layout">
-      <div class="contact-left reveal">
-        <h2>
-          Travaillons<br>
-          <em>ensemble.</em>
-        </h2>
-        <p>
-          Vous avez un projet web, une production visuelle, une identité à construire
-          ou simplement une idée à explorer ? Je suis disponible pour des missions
-          freelance, des collaborations créatives ou un simple échange.
-        </p>
-        <div class="contact-availability">
-          <div class="avail-dot"></div>
-          Disponible pour de nouveaux projets
-        </div>
-      </div>
-
-      <div class="contact-right reveal" style="transition-delay:0.15s">
-        <ul class="contact-links-list">
-          <li>
-            <a href="mailto:massalyabdou03@gmail.com">
-              <div class="cl-left">
-                <div class="cl-icon">✉</div>
-                <div>
-                  <span class="cl-platform">EMAIL</span>
-                  <span class="cl-value">massalyabdou03@gmail.com</span>
-                </div>
-              </div>
-              <span class="cl-arrow">↗</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://github.com/massalyabdou03-hash" target="_blank" rel="noopener">
-              <div class="cl-left">
-                <div class="cl-icon">⌥</div>
-                <div>
-                  <span class="cl-platform">GITHUB</span>
-                  <span class="cl-value">github.com/massalyabdou03-hash</span>
-                </div>
-              </div>
-              <span class="cl-arrow">↗</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://youtube.com/@ZaatTech" target="_blank" rel="noopener">
-              <div class="cl-left">
-                <div class="cl-icon">▶</div>
-                <div>
-                  <span class="cl-platform">YOUTUBE</span>
-                  <span class="cl-value">@ZaatTech</span>
-                </div>
-              </div>
-              <span class="cl-arrow">↗</span>
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       FOOTER
-  ============================================================ -->
-  <footer>
-    <div class="footer-left">
-      &copy; 2026 <strong>Massaly</strong> — Tous droits réservés
-    </div>
-    <div class="footer-right">
-      Conçu &amp; développé par Massaly · Dakar, Sénégal
-    </div>
-  </footer>
-
-  <!-- ============================================================
-       JAVASCRIPT
-  ============================================================ -->
-  <script>
-    // --- Cursor ---
-    const cursor = document.getElementById('cursor');
-    const ring = document.getElementById('cursor-ring');
-    let mx = 0, my = 0, rx = 0, ry = 0;
-
-    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
-
-    function animCursor() {
-      rx += (mx - rx) * 0.18;
-      ry += (my - ry) * 0.18;
-      cursor.style.left = mx + 'px';
-      cursor.style.top = my + 'px';
-      ring.style.left = rx + 'px';
-      ring.style.top = ry + 'px';
-      requestAnimationFrame(animCursor);
-    }
-    animCursor();
-
-    const hoverEls = document.querySelectorAll('a, button, .project-card-sm, .process-step, .nav-links a');
-    hoverEls.forEach(el => {
-      el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
-      el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
-    });
-
-    // --- Nav scroll ---
-    const nav = document.getElementById('main-nav');
-    window.addEventListener('scroll', () => {
-      nav.classList.toggle('scrolled', window.scrollY > 40);
-    });
-
-    // --- Mobile burger ---
-    const burger = document.getElementById('burger');
-    burger.addEventListener('click', () => nav.classList.toggle('menu-open'));
-    document.querySelectorAll('.nav-links a').forEach(a =>
-      a.addEventListener('click', () => nav.classList.remove('menu-open')));
-
-    // --- Smooth scroll helper ---
-    function smoothScrollTo(selector) {
-      const el = document.querySelector(selector);
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }
-
-    // --- Reveal on scroll ---
-    const reveals = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-
-    reveals.forEach(el => observer.observe(el));
-
-    // --- Typewriter effect on hero ---
-    const words = ['j\'imagine.', 'je conçois.', 'je construis.'];
-    let wi = 0, ci = 0, deleting = false;
-    const target = document.querySelector('.hero-h1 em');
-    if (target) {
-      function typewrite() {
-        const word = words[wi];
-        if (!deleting) {
-          target.textContent = word.slice(0, ci + 1);
-          ci++;
-          if (ci === word.length) { deleting = true; setTimeout(typewrite, 2200); return; }
-        } else {
-          target.textContent = word.slice(0, ci - 1);
-          ci--;
-          if (ci === 0) {
-            deleting = false;
-            wi = (wi + 1) % words.length;
-          }
-        }
-        setTimeout(typewrite, deleting ? 60 : 110);
-      }
-      setTimeout(typewrite, 2000);
-    }
-  </script>
+<script>
+  // Date du jour écrite comme en haut d'une page de cahier
+  try {
+    const d = new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    document.getElementById("date").textContent = "Dakar, le " + d;
+  } catch (e) {}
+</script>
 </body>
 </html>
