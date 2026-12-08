@@ -272,6 +272,13 @@ h1 { color: var(--bic); }
 .chiffre-main { color: var(--orange); }
 .contact h2 { color: var(--encre); }
 
+/* Salame : deux téléphones (app + site) */
+.duo { position: relative; width: 220px; height: 330px; }
+.duo .capture { position: absolute; width: 138px; }
+.projet .duo .capture:first-child { left: 0; top: 0; transform: rotate(-4deg); z-index: 1; }
+.projet .duo .capture:last-child { right: 0; top: 46px; transform: rotate(4deg); }
+.liens { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+
 /* =========================================================
    Qui je suis : le portrait sort d'un soleil de Casamance
    ========================================================= */
@@ -470,13 +477,21 @@ footer { border-top: 1px solid var(--ligne); }
 
       <article class="projet">
         <span class="note-marge">client réel</span>
-        <div class="capture"><span class="scotch" aria-hidden="true"></span><img src="salame.jpg" alt="Capture du site de Salame Hôtel" loading="lazy"></div>
+        <div class="duo">
+          <div class="capture"><span class="scotch" aria-hidden="true"></span><img src="salame-app.jpg" alt="Écran de connexion de l'application de gestion Salame Hôtel" loading="lazy"></div>
+          <div class="capture"><span class="scotch" aria-hidden="true"></span><img src="salame.jpg" alt="Capture du site vitrine de Salame Hôtel" loading="lazy"></div>
+        </div>
         <div>
           <h3>Salame Hôtel</h3>
           <p class="pour">pour un établissement de chambres meublées à Ziguinchor</p>
-          <p class="desc">Un site vitrine pour trouver des clients, et une application de gestion pour la gérante : planning des logements jour par jour (copié de son agenda papier), réservations, courtiers, factures et contrats imprimables.</p>
-          <p class="fait-avec"><strong>Fait avec</strong> React, Tailwind CSS, Supabase, Cloudflare</p>
-          <a class="lien-souligne" href="https://massalyabdou03-hash.github.io/Salame-hotel-site/" target="_blank" rel="noopener">Voir le site de l'hôtel</a>
+          <p class="desc"><strong>Une application de gestion</strong> utilisée chaque jour par la gérante : planning des logements jour par jour (copié de son agenda papier), réservations, clients, courtiers et leurs commissions, dépenses, factures, proformas et contrats imprimables avec cachet et signature.</p>
+          <p class="desc" style="margin-top:10px"><strong>Un site vitrine</strong> pour attirer de nouveaux clients, avec les photos, les prix et la réservation par WhatsApp.</p>
+          <p class="fait-avec"><strong>Fait avec</strong> React, Tailwind CSS, Supabase, Cloudflare, GitHub Pages</p>
+          <div class="liens">
+            <a class="lien-souligne" href="https://salame--h-tel.massalyabdou03.workers.dev/" target="_blank" rel="noopener">Ouvrir l'app de gestion</a>
+            <a class="lien-souligne" href="https://massalyabdou03-hash.github.io/Salame-hotel-site/" target="_blank" rel="noopener">Voir le site de l'hôtel</a>
+          </div>
+          <span class="prive">L'app est privée : seule la gérante peut s'y connecter.</span>
         </div>
       </article>
 
